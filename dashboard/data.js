@@ -1,0 +1,1 @@
+window.BOARD_DATA = {"title":"Token launch radar","as_of":null,"source":null,"count":0,"methodology":"Run main.ts against the sealed snapshot; it overwrites this file in the output dashboard with generated board data.","rows":[]};

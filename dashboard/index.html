@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Protocols where the snapshot <strong>records no token</strong>, ranked by implied value if a token were to launch. Estimates only &mdash; a launch is not guaranteed.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Summary"></section>
+
+<section class="controls" aria-label="Filters">
+  <label>Search
+    <input id="q" type="search" placeholder="Name, slug, category, chain">
+  </label>
+  <label>Category
+    <select id="category"><option value="">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label>Min TVL
+    <select id="minTvl">
+      <option value="0">Any</option>
+      <option value="10000000">$10M+</option>
+      <option value="50000000">$50M+</option>
+      <option value="100000000">$100M+</option>
+      <option value="500000000">$500M+</option>
+      <option value="1000000000">$1B+</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Rank</option>
+      <option value="implied_value_usd">Implied value</option>
+      <option value="tvl_usd">TVL</option>
+      <option value="change_7d">7d change</option>
+      <option value="name">Name</option>
+    </select>
+  </label>
+  <label class="check">
+    <input id="watchOnly" type="checkbox"> Watchlist only
+  </label>
+  <button id="reset" type="button">Reset filters</button>
+</section>
+
+<p class="count" id="count" role="status"></p>
+
+<main class="layout">
+  <section class="board" aria-label="Board">
+    <table>
+      <thead>
+        <tr>
+          <th><button type="button" data-sort="rank">Rank</button></th>
+          <th><button type="button" data-sort="name">Protocol</button></th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th class="num"><button type="button" data-sort="tvl_usd">TVL</button></th>
+          <th class="num"><button type="button" data-sort="change_7d">7d</button></th>
+          <th class="num"><button type="button" data-sort="implied_value_usd">Implied value</button></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocols match these filters.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail">
+    <p class="empty">Select a protocol to see its detail and farm steps.</p>
+  </aside>
+</main>
+
+<footer>
+  <h2>Method</h2>
+  <p id="method"></p>
+  <p>Farm steps are general information, not financial advice. Never share a seed phrase or private key, use one account, and follow each programme&rsquo;s official rules and your local law.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
